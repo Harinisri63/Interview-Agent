@@ -1,0 +1,325 @@
+---
+
+### Setup Instructions
+
+1. **Clone the repository.**
+2. **Set your `grok_api` environment variable** with your own API key.
+3. **Install dependencies:**
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Run the application:**
+
+   ```bash
+   python 1212pm.py
+   ```
+5. **Open the app in your browser:**
+
+   ```
+   http://localhost:5000
+   ```
+
+All steps should execute successfully.
+
+---
+
+
+# Interview Practice Partner - Architecture Design
+
+## 🎯 System Overview
+
+This is a **single-file web application** that creates an AI-powered interview practice platform. The entire system runs in the browser using modern web technologies without requiring any external dependencies or build processes.
+
+## 🏗️ Application Structure
+
+### Core Architecture Layers
+
+**1. Presentation Layer (UI)**
+- **Single HTML File** containing all markup, styling, and logic
+- **Three-Stage Interface**: Setup → Interview → Report
+- **Responsive Design** with mobile-first approach
+- **Animated Visual Elements** for enhanced user experience
+
+**2. Client-Side Logic Layer**
+- **Vanilla JavaScript** for all application logic
+- **State Management** through global variables
+- **Event-Driven Architecture** for user interactions
+- **Real-time Media Handling** for camera and audio
+
+**3. Browser API Integration Layer**
+- **Web Speech API** for voice recognition and synthesis
+- **WebRTC** for camera and microphone access
+- **MediaRecorder API** for audio recording
+- **Fullscreen API** for anti-cheating features
+
+## 🎨 Visual Architecture
+
+### Design System
+- **CSS Custom Properties** for consistent theming
+- **Gradient-Based Color Scheme** with cyberpunk aesthetics
+- **Glass Morphism Effects** using backdrop-filter
+- **Smooth Animations** and transitions throughout
+
+### Component Hierarchy
+```
+Container
+├── Animated Particles Background
+├── Header (with security badge)
+└── Main Content
+    ├── Setup Stage (active by default)
+    ├── Interview Stage 
+    └── Report Stage
+```
+
+## 🔄 Application Flow
+
+### Stage 1: Setup
+- **Resume Upload** with drag-and-drop interface
+- **Job Description** input
+- **Interview Configuration** (type, difficulty, duration)
+- **Form Validation** and error handling
+
+### Stage 2: Interview
+- **Dual Video Layout**: AI Avatar + User Camera
+- **Real-time Conversation** interface
+- **Voice Recognition** with continuous listening
+- **Manual Input** fallback option
+- **Timer and Progress** tracking
+
+### Stage 3: Report
+- **Performance Metrics** display
+- **Strengths and Improvements** analysis
+- **Download Options** for reports and recordings
+- **Action Buttons** for next steps
+
+## 🛡️ Security & Anti-Cheating System
+
+### Real-time Monitoring
+- **Fullscreen Enforcement** prevents multitasking
+- **Tab Switching Detection** via visibility API
+- **Keyboard Shortcut Blocking** for restricted actions
+- **Context Menu Disabling** to prevent right-click
+- **Screen Capture Prevention** for privacy protection
+
+### Violation Handling
+- **Two-Strike System** for fullscreen exits
+- **Immediate Termination** for serious violations
+- **Alert System** with clear violation reasons
+
+## 🎤 Voice & Media Architecture
+
+### Speech Processing
+- **Continuous Voice Recognition** using Web Speech API
+- **Real-time Transcription** with interim results
+- **Text-to-Speech Synthesis** for AI responses
+- **Audio-Visual Sync** with speaking indicators
+
+### Media Management
+- **Camera Stream** capture and display
+- **Microphone Recording** with Web Audio API
+- **Audio-Only Recording** to prevent feedback loops
+- **Media Cleanup** and resource management
+
+## 📊 Data Architecture
+
+### Client-Side State
+- **Interview Session** tracking (ID, timer, questions)
+- **Media Streams** management (camera, microphone)
+- **Recording Storage** using Blob objects
+- **UI State** for stage transitions
+
+### API Communication
+- **RESTful Endpoints** for backend integration
+- **FormData** for file uploads
+- **JSON Payloads** for interview data
+- **Error Handling** with user feedback
+
+## 🎭 User Experience Features
+
+### Visual Feedback
+- **Animated AI Avatar** with speaking states
+- **Sound Wave Visualization** during AI speech
+- **Listening Indicators** for voice recognition
+- **Progress Tracking** with question counters
+
+### Responsive Design
+- **Mobile-First Approach** with breakpoints
+- **Flexible Layouts** that adapt to screen size
+- **Touch-Friendly** interface elements
+- **Optimized Performance** for various devices
+
+## 🔧 Technical Implementation
+
+### Code Organization
+- **Self-Contained** in single HTML file
+- **Modular Functions** for specific tasks
+- **Event Listeners** for user interactions
+- **Global State** for data persistence
+
+### Browser Compatibility
+- **Modern Web APIs** with fallback handling
+- **Progressive Enhancement** approach
+- **Feature Detection** for unsupported browsers
+- **Graceful Degradation** strategies
+
+# Interview Practice Partner - Backend Architecture
+
+## 🎯 System Overview
+
+This is a **Flask-based AI interview platform** that uses CrewAI agents to conduct intelligent, human-like interviews. The backend processes resumes, matches job descriptions, conducts conversational interviews, and generates comprehensive evaluation reports.
+
+## 🏗️ Core Architecture
+
+### Application Framework
+- **Flask Web Server** with RESTful API endpoints
+- **CORS Enabled** for frontend communication
+- **Session Management** for interview state persistence
+- **File Upload Handling** with secure validation
+
+### AI Agent Architecture
+- **CrewAI Multi-Agent System** with specialized roles
+- **Groq LLM Integration** for high-speed inference
+- **Modular Agent Design** for specific interview tasks
+- **Evidence-Based Evaluation** to prevent AI hallucination
+
+## 👥 Agent Team Structure
+
+### Specialized Interview Agents
+
+**1. Resume Analysis Expert**
+- **Role**: Extract ONLY factual information from resumes
+- **Goal**: Never infer or assume skills not explicitly mentioned
+- **Output**: Structured JSON with verified candidate data
+
+**2. Job Description Matching Specialist** 
+- **Role**: Match documented skills against job requirements
+- **Goal**: Distinguish between confirmed matches, possible matches, and no evidence
+- **Output**: Evidence-based alignment analysis
+
+**3. Conversational Technical Interviewer**
+- **Role**: Ask natural, human-like questions
+- **Goal**: Keep questions brief (15-25 words max) and conversational
+- **Output**: Engaging, context-aware interview questions
+
+**4. Fair Response Evaluator**
+- **Role**: Score responses based on actual content
+- **Goal**: Always cite specific quotes as evidence for ratings
+- **Output**: Detailed evaluation with quoted evidence
+
+**5. Adaptive Follow-up Specialist**
+- **Role**: Handle various user response patterns
+- **Goal**: Gracefully manage confused, off-topic, or brief responses
+- **Output**: Contextual follow-up questions
+
+**6. Evidence-Based Report Writer**
+- **Role**: Generate defensible hiring reports
+- **Goal**: Reference specific interview moments for every claim
+- **Output**: Comprehensive evaluation report
+
+## 🔄 Interview Workflow
+
+### Stage 1: Resume Processing
+- **File Upload**: PDF/TXT/DOC/DOCX with secure validation
+- **Text Extraction**: PDF parsing and text processing
+- **Factual Analysis**: Extract only explicitly stated information
+- **Session Storage**: Store analyzed resume data
+
+### Stage 2: Interview Initialization
+- **Job Description Analysis**: Parse and understand role requirements
+- **JD-Resume Matching**: Calculate evidence-based alignment percentage
+- **Agent Team Creation**: Initialize specialized CrewAI agents
+- **Session Setup**: Create interview tracking structure
+
+### Stage 3: Conversational Interview
+- **Dynamic Question Generation**: Context-aware, natural questions
+- **User Pattern Detection**: Identify confused/brief/chatty/off-topic responses
+- **Real-time Evaluation**: Evidence-based scoring with quotes
+- **Adaptive Follow-ups**: Contextual question adjustment
+
+### Stage 4: Comprehensive Reporting
+- **Performance Analytics**: Calculate scores across multiple dimensions
+- **Evidence Compilation**: Gather all quoted demonstrations
+- **Recommendation Generation**: Hire decision with detailed reasoning
+- **Structured Output**: JSON report for frontend consumption
+
+## 🛡️ Security & Validation
+
+### Input Security
+- **Bypass Detection**: Identify jailbreak attempts and reverse questions
+- **Strict Mode**: Block any user questions to maintain interviewer role
+- **Input Validation**: Sanitize and validate all user responses
+
+### File Handling
+- **Secure Uploads**: Validate file types and names
+- **PDF Processing**: Safe text extraction from PDF files
+- **Session Protection**: Secure interview state management
+
+## 📊 Data Management
+
+### Interview Session Structure
+```python
+{
+    'id': 'unique_interview_id',
+    'job_description': 'parsed_JD_text',
+    'resume_data': 'analyzed_resume_structure', 
+    'jd_match_data': 'alignment_analysis',
+    'conversation_history': 'Q&A_timeline',
+    'response_analyses': 'evaluation_data',
+    'agents': 'CrewAI_agent_references'
+}
+```
+
+### Evaluation Metrics
+- **Technical Accuracy**: Based on demonstrated knowledge
+- **Depth of Knowledge**: Understanding level assessment  
+- **Communication Clarity**: Response quality and structure
+- **Practical Experience**: Real-world application examples
+- **Relevance to Question**: Directness of answers
+
+## 🔌 API Endpoints
+
+### Core Interview Flow
+- `POST /api/upload-resume` - Process candidate resume
+- `POST /api/start-interview` - Initialize interview session
+- `POST /api/submit-response` - Process candidate answers
+- `GET /api/end-interview` - Generate final report
+
+### Support Endpoints
+- `GET /api/interview-status` - Check active session status
+- `GET /api/get-all-scores` - Retrieve evaluation metrics
+
+## 🎯 Intelligent Features
+
+### Adaptive Interviewing
+- **Pattern Recognition**: Detect user communication styles
+- **Context Awareness**: Maintain conversation flow and context
+- **Question Avoidance**: Never repeat previously asked questions
+- **Natural Transitions**: Smooth conversational flow
+
+### Evidence-Based Assessment
+- **Quote Citation**: Every evaluation includes specific response quotes
+- **No Assumptions**: Only score demonstrated knowledge
+- **Transparent Scoring**: Clear reasoning for all ratings
+- **Conservative Approach**: When in doubt, mark as "needs verification"
+
+### Human-Like Interaction
+- **Conversational Tone**: Natural, friendly interview style
+- **Brief Questions**: 15-25 word maximum for clarity
+- **Warm Transitions**: Occasional acknowledgments and encouragement
+- **Professional Demeanor**: Maintains appropriate interview boundaries
+
+## 🚀 Technical Implementation
+
+### AI Integration
+- **Groq API**: High-performance LLM inference
+- **CrewAI Orchestration**: Coordinated multi-agent workflow
+- **Structured Outputs**: Consistent JSON formatting
+- **Error Handling**: Graceful fallbacks for edge cases
+
+### Performance Optimization
+- **Session Caching**: Store analyzed data to avoid reprocessing
+- **Efficient Prompting**: Optimized agent instructions
+- **Parallel Processing**: Agent coordination for speed
+- **Memory Management**: Clean resource handling
+
